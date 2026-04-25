@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Invoice <%= invoice.invNumber %></title>
+        <style>
+            @import url("https://fonts.googleapis.com/css2?family=Norican&display=swap");
+            body {
+                font-family: "Helvetica Neue", "Segoe UI", Roboto, Arial,
+                    sans-serif;
+                background-color: #fcfafe;
+                color: #333;
+                margin: 0;
+                padding: 0;
+            }
+
+            .invoice-wrapper {
+                background: #fcfafe;
+                max-width: 800px;
+                margin: 20px auto;
+                padding: 0 50px;
+            }
+
+            .invoice-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: start;
+                border-bottom: 2px solid #9333ea;
+                padding-bottom: 15px;
+                margin-bottom: 25px;
+            }
+
+            .brand {
+                display: flex;
+                flex-flow: row wrap;
+                justify-content: flex-start;
+                align-items: center;
+            }
+            .brand img {
+                width: 64px;
+                height: 64px;
+                margin-right: 20px;
+            }
+            .brand h1 {
+                font-family: "Norican", cursive;
+                font-size: 48px;
+                font-weight: 600;
+                color: #581c87;
+                letter-spacing: 0.5px;
+                margin: 0;
+            }
+
+            .brand span {
+                font-weight: 400;
+                color: #9333ea;
+            }
+
+            .invoice-title {
+                color: #581c87;
+                text-transform: lowercase;
+                font-size: 48px;
+                font-weight: 900;
+                letter-spacing: 0.5px;
+            }
+
+            .billing-section {
+                display: flex;
+                justify-content: space-between;
+                margin-top: 0;
+                margin-bottom: 10px;
+            }
+
+            .billing-block {
+                width: 45%;
+            }
+
+            .billing-block h4 {
+                color: #581c87;
+                font-size: 14px;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+                margin-bottom: 8px;
+            }
+
+            .billing-block p {
+                margin: 2px 0;
+                font-size: 13px;
+                line-height: 1.4;
+            }
+
+            .billing-block span {
+                background-color: #f3e8ff;
+                border: 1px solid #e9d5ff;
+                border-radius: 4px;
+                padding: 3px 5px;
+            }
+
+            .h-50 {
+                height: 50px;
+            }
+
+            .invoice-date {
+                margin-left: 70px;
+                font-size: 12px;
+            }
+
+            table {
+                width: 100%;
+                margin-top: 25px;
+                border-collapse: separate;
+                border-spacing: 0;
+                border: 1px solid #e9d5ff;
+                border-radius: 10px;
+                overflow: hidden;
+            }
+
+            thead {
+                background-color: #a15fd3;
+                color: #fff;
+            }
+
+            th,
+            td {
+                padding: 10px 12px;
+                font-size: 14px;
+                text-align: left;
+                border-bottom: 1px solid #d8b4fe;
+            }
+
+            th:last-child,
+            td:last-child {
+                text-align: right;
+            }
+
+            tbody tr:nth-child(even) {
+                background-color: #f3e8ff;
+            }
+
+            .summary-container {
+                margin-left: auto;
+                margin-top: 30px;
+                color: #581c87;
+                border: 1px solid #e9d5ff;
+                border-radius: 10px;
+                padding: 10px;
+                width: 50%;
+            }
+
+            .summary {
+                display: flex;
+                justify-content: space-between;
+            }
+            .summary div {
+                font-size: 14px;
+                text-align: left;
+            }
+
+            .summary div.right {
+                text-align: right;
+            }
+
+            .summary div span {
+                display: block;
+                min-width: 120px;
+                margin: 5px;
+            }
+
+            .summary .total {
+                margin-top: 10px;
+                font-weight: 700;
+                font-size: 16px;
+            }
+
+            .section-title {
+                color: #581c87;
+                font-size: 13px;
+                text-transform: uppercase;
+                letter-spacing: 0.8px;
+                margin-top: 30px;
+                margin-bottom: 4px;
+                font-weight: 600;
+            }
+
+            .section-desc {
+                font-size: 13px;
+                color: #333;
+                line-height: 1.5;
+            }
+
+            .tnc {
+                position: absolute;
+                bottom: 90px;
+                left: 0;
+                width: calc(100vw - 100px);
+                padding: 0 50px;
+            }
+            .tnc ul {
+                margin: 0;
+                padding: 0;
+                padding-left: 20px;
+            }
+            .tnc li {
+                font-size: 10px;
+            }
+
+            footer {
+                position: absolute;
+                bottom: 20px;
+                left: 0;
+                width: 100%;
+                text-align: center;
+                font-size: 12px;
+                color: #9333ea;
+                border-top: 1px solid #d8b4fe;
+                margin-top: 40px;
+                padding-top: 10px;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div class="invoice-wrapper">
+            <div class="invoice-header">
+                <div class="brand">
+                    <img src="<%= invoice.artistLogo %>" />
+                    <h1><%= invoice.brandName %></h1>
+                </div>
+                <div class="invoice-title">invoice</div>
+            </div>
+
+            <div class="billing-section">
+                <div class="billing-block">
+                    <div class="h-50">
+                        <h4>
+                            Invoice #: <span><%= invoice.invNumber %></span>
+                        </h4>
+                    </div>
+
+                    <h4>Billing To:</h4>
+                    <p><strong> <%= invoice.billedTo.name %> </strong></p>
+                    <p><%= invoice.billedTo.address %></p>
+                    <p><%= invoice.billedTo.email %></p>
+                    <p><%= invoice.billedTo.phone %></p>
+                </div>
+
+                <div class="billing-block">
+                    <div class="h-50">
+                        <h4>Due on: <span><%= invoice.dueDate %></span></h4>
+                        <div class="invoice-date">
+                            Invoice Date: <%= invoice.invoiceDate %>
+                        </div>
+                    </div>
+
+                    <h4>Billing From:</h4>
+                    <p>
+                        <strong> <%= invoice.billedFrom?.name || '' %> </strong>
+                    </p>
+                    <p><%= invoice.billedFrom?.address || '' %></p>
+                    <p><%= invoice.billedFrom?.email || '' %></p>
+                    <p><%= invoice.billedFrom?.phone || '' %></p>
+                </div>
+            </div>
+
+            <h4>
+                Appointment Date:
+                <strong><%= invoice.appointmentDateTime %></strong>
+            </h4>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>SERVICE</th>
+                        <th>PRICE</th>
+                        <th>QTY</th>
+                        <th>TOTAL</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% invoice.items.forEach(item=> { %>
+                    <tr>
+                        <td><%= item.name %></td>
+                        <td><%= item.rate %></td>
+                        <td><%= item.qty %></td>
+                        <td><%= item.total %></td>
+                    </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+
+            <div class="summary-container">
+                <div class="summary">
+                    <div>
+                        <span>SUB TOTAL:</span>
+                        <span>DISCOUNT:</span>
+                        <span>TAX (<%= invoice.taxRate %>%)</span>
+                        <span class="total">TOTAL:</span>
+                    </div>
+                    <div class="right">
+                        <span><%= invoice.subtotal %></span>
+                        <span><%= invoice.discount %></span>
+                        <span><%= invoice.taxAmount %></span>
+                        <span class="total"><%= invoice.totalAmount %></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tnc">
+                <div class="section-title">Terms & Conditions:</div>
+                <div class="section-desc">
+                    <ul>
+                        <li>
+                            A non-refundable deposit is required to secure your
+                            booking; balance is due on or before the service
+                            date.
+                        </li>
+                        <li>
+                            Cancellations within 7 days of the appointment are
+                            charged in full; deposits are non-transferable.
+                        </li>
+                        <li>
+                            Travel, parking, and accommodation costs (if
+                            applicable) are payable by the client.
+                        </li>
+                        <li>
+                            Please inform the artist of any allergies or skin
+                            sensitivities in advance; no liability is accepted
+                            for undisclosed conditions.
+                        </li>
+                        <li>
+                            Clients must arrive on time with a clean,
+                            makeup-free face. Delays may shorten service time.
+                        </li>
+                        <li>
+                            The artist may use photos of the makeup for
+                            portfolio or promotional purposes unless the client
+                            opts out in writing.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <footer>
+                <small> This invoice is generated by glamsync.app </small>
+            </footer>
+        </div>
+    </body>
+</html>

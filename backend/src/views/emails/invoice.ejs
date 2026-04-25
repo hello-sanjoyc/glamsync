@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <title>Invoice <%= invoiceNumber %></title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                color: #333;
+                background-color: #f9f9f9;
+                margin: 0;
+                padding: 20px;
+            }
+
+            .container {
+                max-width: 600px;
+                background: #fff;
+                margin: auto;
+                padding: 30px;
+                border-radius: 8px;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            }
+
+            h1 {
+                color: #222;
+            }
+
+            p {
+                line-height: 1.6;
+            }
+
+            .footer {
+                margin-top: 30px;
+                font-size: 12px;
+                color: #777;
+                text-align: center;
+            }
+
+            .button {
+                display: inline-block;
+                padding: 10px 18px;
+                margin-top: 15px;
+                background-color: #007bff;
+                color: #fff !important;
+                text-decoration: none;
+                border-radius: 5px;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div class="container">
+            <p>Hi <strong><%= client.name || "" %></strong>,</p>
+
+            <p>
+                Thank you so much for choosing
+                <strong> <%= artist.brand_name || artist.name %> </strong> for
+                your makeup session!
+            </p>
+
+            <p>
+                Please find attached your invoice
+                <strong># <%= invoiceNumber %></strong> for the service you
+                booked. You can review the details and complete payment using
+                the information provided in the invoice.
+            </p>
+
+            <p>
+                If you have any questions or need anything adjusted, please
+                contact me.
+            </p>
+
+            <p>
+                Best regards,<br />
+                <strong> <%= artist.name %> </strong><br />
+                <strong> <%= artist.brand_name %> </strong><br />
+                <a href="mailto:<%= artist.email %>"> <%= artist.email %> </a
+                ><br />
+                <%= artist.phone %>
+            </p>
+
+            <div class="footer">
+                <hr
+                    style="
+                        border: none;
+                        border-top: 1px solid #eee;
+                        margin: 30px 0;
+                    "
+                />
+
+                <div>
+                    <p>
+                        Powered by <strong>GlamSync</strong> — the platform that
+                        connects clients with professional makeup artists.
+                        Discover more beauty experts or grow your own business
+                        at
+                        <a
+                            href="https://www.glamsync.app"
+                            target="_blank"
+                            style="color: #581c87; text-decoration: none"
+                            >www.glamsync.app</a
+                        >
+                    </p>
+                    <p style="margin-top: 15px; color: #aaa; font-size: 12px">
+                        &copy; <%= new Date().getFullYear() %> GlamSync. All
+                        rights reserved.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

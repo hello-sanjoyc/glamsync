@@ -18,6 +18,11 @@ const required = (key, fallback = undefined) => {
     return value ?? fallback;
 };
 
+const boolean = (value, fallback = false) => {
+    if (value === undefined) return fallback;
+    return ["1", "true", "yes", "on"].includes(String(value).toLowerCase());
+};
+
 // Centralized environment configuration
 export const env = {
     // App
@@ -51,6 +56,10 @@ export const env = {
     REDIS_PORT: parseInt(process.env.REDIS_PORT || "6379", 10),
     REDIS_USERNAME: process.env.REDIS_USERNAME || "",
     REDIS_PASSWORD: process.env.REDIS_PASSWORD || "",
+    REDIS_TLS: boolean(
+        process.env.REDIS_TLS,
+        (process.env.REDIS_HOST || "").includes("upstash.io"),
+    ),
 
     // JWT
     JWT_SECRET: required("JWT_SECRET"),

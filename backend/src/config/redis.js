@@ -8,6 +8,9 @@ export const redis = createClient({
     socket: {
         host: env.REDIS_HOST,
         port: Number(env.REDIS_PORT),
+        tls: env.REDIS_TLS,
+        connectTimeout: 10000,
+        keepAlive: 5000,
         reconnectStrategy: (retries) => {
             const delay = Math.min(retries * 100, 3000);
             logger.warn(
@@ -15,7 +18,6 @@ export const redis = createClient({
             );
             return delay;
         },
-        // tls: true, // enable ONLY if your Redis server is configured for TLS
     },
     username: env.REDIS_USERNAME || undefined,
     password: env.REDIS_PASSWORD || undefined,
@@ -23,7 +25,9 @@ export const redis = createClient({
 
 // Event listeners
 redis.on("connect", () => {
-    logger.info(`Redis connected (${env.REDIS_HOST}:${env.REDIS_PORT})`);
+    logger.info(
+        `Redis connected (${env.REDIS_HOST}:${env.REDIS_PORT}, tls=${env.REDIS_TLS})`,
+    );
 });
 
 redis.on("ready", () => {

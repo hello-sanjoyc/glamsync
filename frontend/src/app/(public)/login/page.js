@@ -139,7 +139,7 @@ export default function LoginPage() {
                                 Sign in to continue
                             </h2>
                             <p className="text-sm text-slate-500">
-                                We'll keep you logged in on this device for 30
+                                We will keep you logged in on this device for 30
                                 days.
                             </p>
                         </div>

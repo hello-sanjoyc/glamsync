@@ -88,30 +88,43 @@ const termsSections = [
 
 export default function TermsOfServicePage() {
     return (
-        <div className="relative overflow-hidden bg-gradient-to-b from-orange-50 via-white to-white text-slate-900">
-            <div className="pointer-events-none absolute -left-28 top-10 h-64 w-64 rounded-[45%] bg-orange-200/60 blur-3xl" />
-            <div className="pointer-events-none absolute right-0 top-1/3 h-72 w-72 rounded-[50%] bg-purple-200/60 blur-[120px]" />
-            <div className="pointer-events-none absolute inset-x-1/2 bottom-0 h-40 w-2/3 -translate-x-1/2 rounded-[40%] bg-fuchsia-100/40 blur-3xl" />
-
-            <div className="relative mx-auto w-4/5 max-w-5xl px-4 py-28 sm:px-6 lg:px-8">
-                <div className="space-y-4 text-center">
-                    <p className="text-xs uppercase tracking-[0.4em] text-purple-700">
-                        Terms of Service
-                    </p>
-                    <h1 className="text-4xl font-semibold leading-tight sm:text-5xl">
-                        Ground rules that keep bookings smooth and secure.
-                    </h1>
-                    <p className="text-lg text-slate-600 sm:text-xl">
-                        Please review these terms carefully. By using GlamSync,
-                        you agree to the commitments and limitations outlined
-                        below.
-                    </p>
-                    <div className="inline-flex items-center rounded-full border border-purple-200 bg-white/70 px-4 py-2 text-sm font-semibold text-purple-800 shadow-sm backdrop-blur">
-                        Last updated: December 17, 2025
+        <div className="bg-[#fbf3ed] pt-[94px] text-[#250019]">
+            <section className="border-b border-[#efb7a7]">
+                <div className="mx-auto grid w-full max-w-[1416px] gap-10 px-8 py-16 lg:grid-cols-[0.9fr_0.55fr] lg:items-end lg:py-24">
+                    <div>
+                        <div className="mb-10 flex items-center gap-4 text-[13px] font-semibold uppercase leading-none tracking-[0.32em] text-[#e51669]">
+                            <span className="h-px w-[46px] bg-[#e51669]" />
+                            <span>Terms of Service</span>
+                        </div>
+                        <h1 className="max-w-[890px] font-serif text-[48px] font-normal leading-[1.02] tracking-[-0.035em] text-[#632274] sm:text-[62px] lg:text-[72px]">
+                            Ground rules that keep bookings smooth and secure.
+                        </h1>
+                        <p className="mt-10 max-w-[820px] text-[19px] font-medium leading-[1.55] text-[#8a3c64] sm:text-[21px]">
+                            Please review these terms carefully. By using
+                            GlamSync, you agree to the commitments and
+                            limitations outlined below.
+                        </p>
                     </div>
-                </div>
 
-                <div className="mt-12 grid gap-4 sm:grid-cols-3">
+                    <aside className="border border-[#efb7a7] bg-[#f9ded3] p-8">
+                        <p className="text-[13px] font-semibold uppercase leading-none tracking-[0.32em] text-[#8a3c64]">
+                            Last updated
+                        </p>
+                        <p className="mt-5 font-serif text-[36px] font-normal leading-none tracking-[-0.03em] text-[#632274]">
+                            May 21, 2026
+                        </p>
+                        <div className="mt-7 h-px bg-[#efb7a7]" />
+                        <p className="mt-7 text-[16px] font-medium leading-[1.5] text-[#8a3c64]">
+                            Use GlamSync responsibly, keep billing expectations
+                            clear, and follow the rules that protect every
+                            workspace.
+                        </p>
+                    </aside>
+                </div>
+            </section>
+
+            <section className="mx-auto w-full max-w-[1416px] px-8 py-16 lg:py-24">
+                <div className="grid border-l border-t border-[#efb7a7] md:grid-cols-3">
                     {[
                         "Use GlamSync responsibly and within the law.",
                         "Paid plans renew until cancelled; fees are generally non-refundable.",
@@ -119,29 +132,26 @@ export default function TermsOfServicePage() {
                     ].map((item) => (
                         <div
                             key={item}
-                            className="rounded-2xl border border-orange-100 bg-white/80 p-5 text-sm text-slate-700 shadow-sm backdrop-blur"
+                            className="min-h-[60px] border-b border-r border-[#efb7a7] bg-[#fbf3ed] p-8 text-[18px] font-medium leading-[1.45] text-[#632274]"
                         >
                             {item}
                         </div>
                     ))}
                 </div>
 
-                <div className="mt-12 space-y-10">
+                <div className="mt-16 grid border-l border-t border-[#efb7a7] lg:grid-cols-2">
                     {termsSections.map((section) => (
                         <section
                             key={section.title}
-                            className="rounded-3xl border border-slate-100 bg-white/90 p-6 shadow-sm backdrop-blur sm:p-8"
+                            className="border-b border-r border-[#efb7a7] bg-[#fbf3ed] p-8 transition-colors hover:bg-[#f8e9e1] lg:p-10"
                         >
-                            <h2 className="text-2xl font-semibold text-slate-900">
+                            <h2 className="font-serif text-[34px] font-normal leading-none tracking-[-0.02em] text-[#250019]">
                                 {section.title}
                             </h2>
-                            <ul className="mt-4 space-y-3 text-slate-700">
+                            <ul className="mt-8 space-y-5 text-[16px] font-medium leading-[1.55] text-[#8a3c64]">
                                 {section.details.map((detail) => (
-                                    <li
-                                        key={detail}
-                                        className="flex gap-3 leading-relaxed"
-                                    >
-                                        <span className="mt-1 h-2 w-2 rounded-full bg-gradient-to-r from-orange-500 to-purple-500" />
+                                    <li key={detail} className="flex gap-4">
+                                        <span className="mt-[0.72em] h-px w-8 shrink-0 bg-[#e51669]" />
                                         <span>{detail}</span>
                                     </li>
                                 ))}
@@ -150,16 +160,16 @@ export default function TermsOfServicePage() {
                     ))}
                 </div>
 
-                <div className="mt-10 rounded-3xl border border-orange-100 bg-gradient-to-r from-orange-500 via-fuchsia-500 to-purple-600 p-[1px] shadow-lg">
-                    <div className="h-full rounded-3xl bg-white/95 p-6 text-center text-slate-900 sm:p-8">
-                        <h3 className="text-xl font-semibold">
+                <div className="mt-16 border border-[#efb7a7] bg-[#410825] p-8 text-white lg:p-10">
+                    <div className="grid gap-6 lg:grid-cols-[0.65fr_1fr] lg:items-center">
+                        <h3 className="font-serif text-[36px] font-normal leading-[1.05] tracking-[-0.025em] text-white">
                             Need clarity on a clause?
                         </h3>
-                        <p className="mt-3 text-slate-700">
+                        <p className="text-[17px] font-medium leading-[1.55] text-[#f9ded3]">
                             Email{" "}
                             <a
                                 href="mailto:hello@glamsync.app"
-                                className="font-semibold text-purple-700 underline decoration-orange-300 underline-offset-4"
+                                className="font-semibold text-white underline decoration-[#e51669] underline-offset-4"
                             >
                                 hello@glamsync.app
                             </a>{" "}
@@ -168,7 +178,7 @@ export default function TermsOfServicePage() {
                         </p>
                     </div>
                 </div>
-            </div>
+            </section>
         </div>
     );
 }

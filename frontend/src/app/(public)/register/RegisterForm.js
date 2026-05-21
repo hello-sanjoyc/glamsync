@@ -11,22 +11,20 @@ export default function RegisterForm() {
         control: (base, state) => ({
             ...base,
             minHeight: "48px",
-            borderRadius: "999px",
+            borderRadius: 0,
             borderWidth: "1px",
-            borderColor: state.isFocused ? "#f472b6" : "#e2e8f0",
-            backgroundColor: "rgba(255,255,255,0.9)",
-            boxShadow: state.isFocused
-                ? "0 0 0 4px rgba(236,72,153,0.15)"
-                : "0 12px 35px rgba(15,23,42,0.08)",
+            borderColor: state.isFocused ? "#e51669" : "#efb7a7",
+            backgroundColor: "#ffffff",
+            boxShadow: "none",
             transition: "border-color 150ms ease, box-shadow 150ms ease",
             "&:hover": {
-                borderColor: "#f472b6",
+                borderColor: "#e51669",
             },
         }),
         dropdownIndicator: (base) => ({
             ...base,
             padding: "6px",
-            color: "#a855f7",
+            color: "#8a3c64",
         }),
         valueContainer: (base) => ({
             ...base,
@@ -39,36 +37,37 @@ export default function RegisterForm() {
         }),
         placeholder: (base) => ({
             ...base,
-            color: "#94a3b8",
+            color: "#b47a97",
         }),
         singleValue: (base) => ({
             ...base,
-            color: "#0f172a",
+            color: "#250019",
             fontWeight: 500,
         }),
         menu: (base) => ({
             ...base,
-            borderRadius: "24px",
+            borderRadius: 0,
             overflow: "hidden",
-            boxShadow: "0 30px 60px rgba(148,63,246,0.18)",
-            padding: "6px",
+            border: "1px solid #efb7a7",
+            boxShadow: "none",
+            padding: "4px",
         }),
         option: (base, state) => ({
             ...base,
-            borderRadius: "999px",
-            margin: "4px 0",
+            borderRadius: 0,
+            margin: "2px 0",
             backgroundColor: state.isSelected
-                ? "rgba(236,72,153,0.18)"
+                ? "#410825"
                 : state.isFocused
-                ? "rgba(236,72,153,0.08)"
+                ? "#f8e9e1"
                 : "transparent",
-            color: "#0f172a",
+            color: state.isSelected ? "#ffffff" : "#250019",
             fontWeight: state.isSelected ? 600 : 500,
         }),
     };
 
     const inputClasses =
-        "w-full rounded-3xl border border-slate-200/80 bg-white/90 px-4 py-3 text-sm text-slate-800 placeholder:text-slate-400 shadow-sm transition focus:border-fuchsia-300 focus:ring-2 focus:ring-fuchsia-100 focus:outline-none";
+        "w-full border border-[#efb7a7] bg-white px-4 py-3 text-[15px] font-medium text-[#250019] placeholder:text-[#b47a97] transition focus:border-[#e51669] focus:outline-none";
 
     const router = useRouter();
 
@@ -321,20 +320,20 @@ export default function RegisterForm() {
     return (
         <form
             onSubmit={handleSubmit}
-            className="w-full space-y-8 rounded-[32px] bg-white/90 px-8 py-10 shadow-[0_25px_80px_rgba(15,23,42,0.15)] ring-1 ring-black/5 backdrop-blur"
+            className="w-full space-y-8 border border-[#efb7a7] bg-[#fbf3ed] px-8 py-10 lg:px-10"
         >
-            <div className="space-y-3">
-                <p className="text-xs uppercase tracking-[0.4em] text-slate-400">
+            <div>
+                <p className="text-[13px] font-semibold uppercase leading-none tracking-[0.32em] text-[#e51669]">
                     Artist onboarding
                 </p>
-                <h2 className="text-3xl font-semibold text-slate-900">
-                    Register your BeautiCal studio
+                <h2 className="mt-5 font-serif text-[40px] font-normal leading-none tracking-[-0.025em] text-[#632274]">
+                    Register your GlamSync studio
                 </h2>
-                <p className="text-sm text-slate-500">
-                    Share your signature style, sync your timezone, and gather
-                    all your glam details in one luxurious client hub.
+                <p className="mt-5 text-[16px] font-medium leading-[1.5] text-[#8a3c64]">
+                    Share your studio details, sync your timezone, and set up a
+                    focused workspace for bookings and client management.
                 </p>
-                <div className="flex flex-wrap gap-2 text-xs">
+                <div className="mt-6 flex flex-wrap gap-2 text-xs">
                     {[
                         "Free beta access",
                         "Secure client vault",
@@ -342,7 +341,7 @@ export default function RegisterForm() {
                     ].map((pill) => (
                         <span
                             key={pill}
-                            className="rounded-full bg-fuchsia-50 px-3 py-1 font-semibold text-fuchsia-600 shadow-sm"
+                            className="border border-[#efb7a7] bg-[#f9ded3] px-3 py-1 font-semibold text-[#632274]"
                         >
                             {pill}
                         </span>
@@ -351,7 +350,7 @@ export default function RegisterForm() {
             </div>
 
             {error && (
-                <p className="rounded-2xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-600">
+                <p className="border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
                     {error}
                 </p>
             )}
@@ -381,7 +380,7 @@ export default function RegisterForm() {
 
             <div className="grid gap-5 md:grid-cols-2">
                 <div>
-                    <label className="mb-1 block text-sm font-medium text-slate-600">
+                    <label className="mb-2 block text-sm font-semibold text-[#632274]">
                         Full Name *
                     </label>
                     <input
@@ -393,14 +392,14 @@ export default function RegisterForm() {
                         className={inputClasses}
                     />
                     {formErrors.artist_name && (
-                        <small className="text-xs text-red-600">
+                        <small className="mt-1 block text-xs font-medium text-red-700">
                             {formErrors.artist_name}
                         </small>
                     )}
                 </div>
 
                 <div>
-                    <label className="mb-1 block text-sm font-medium text-slate-600">
+                    <label className="mb-2 block text-sm font-semibold text-[#632274]">
                         Brand/Studio Name *
                     </label>
                     <input
@@ -412,14 +411,14 @@ export default function RegisterForm() {
                         className={inputClasses}
                     />
                     {formErrors.artist_brand_name && (
-                        <small className="text-xs text-red-600">
+                        <small className="mt-1 block text-xs font-medium text-red-700">
                             {formErrors.artist_brand_name}
                         </small>
                     )}
                 </div>
 
                 <div>
-                    <label className="mb-1 block text-sm font-medium text-slate-600">
+                    <label className="mb-2 block text-sm font-semibold text-[#632274]">
                         Email Address *
                     </label>
                     <input
@@ -431,14 +430,14 @@ export default function RegisterForm() {
                         className={inputClasses}
                     />
                     {formErrors.artist_email && (
-                        <small className="text-xs text-red-600">
+                        <small className="mt-1 block text-xs font-medium text-red-700">
                             {formErrors.artist_email}
                         </small>
                     )}
                 </div>
 
                 <div>
-                    <label className="mb-1 block text-sm font-medium text-slate-600">
+                    <label className="mb-2 block text-sm font-semibold text-[#632274]">
                         Phone Number *
                     </label>
                     <input
@@ -450,14 +449,14 @@ export default function RegisterForm() {
                         className={inputClasses}
                     />
                     {formErrors.artist_phone && (
-                        <small className="text-xs text-red-600">
+                        <small className="mt-1 block text-xs font-medium text-red-700">
                             {formErrors.artist_phone}
                         </small>
                     )}
                 </div>
 
                 <div className="md:col-span-2">
-                    <label className="mb-1 block text-sm font-medium text-slate-600">
+                    <label className="mb-2 block text-sm font-semibold text-[#632274]">
                         Address *
                     </label>
                     <input
@@ -469,14 +468,14 @@ export default function RegisterForm() {
                         className={inputClasses}
                     />
                     {formErrors.artist_address_line1 && (
-                        <small className="text-xs text-red-600">
+                        <small className="mt-1 block text-xs font-medium text-red-700">
                             {formErrors.artist_address_line1}
                         </small>
                     )}
                 </div>
 
                 <div className="md:col-span-2">
-                    <label className="mb-1 block text-sm font-medium text-slate-600">
+                    <label className="mb-2 block text-sm font-semibold text-[#632274]">
                         Address (optional)
                     </label>
                     <input
@@ -490,7 +489,7 @@ export default function RegisterForm() {
                 </div>
 
                 <div>
-                    <label className="mb-1 block text-sm font-medium text-slate-600">
+                    <label className="mb-2 block text-sm font-semibold text-[#632274]">
                         City *
                     </label>
                     <input
@@ -502,14 +501,14 @@ export default function RegisterForm() {
                         className={inputClasses}
                     />
                     {formErrors.artist_city && (
-                        <small className="text-xs text-red-600">
+                        <small className="mt-1 block text-xs font-medium text-red-700">
                             {formErrors.artist_city}
                         </small>
                     )}
                 </div>
 
                 <div>
-                    <label className="mb-1 block text-sm font-medium text-slate-600">
+                    <label className="mb-2 block text-sm font-semibold text-[#632274]">
                         State/Region *
                     </label>
                     <input
@@ -521,14 +520,14 @@ export default function RegisterForm() {
                         className={inputClasses}
                     />
                     {formErrors.artist_state && (
-                        <small className="text-xs text-red-600">
+                        <small className="mt-1 block text-xs font-medium text-red-700">
                             {formErrors.artist_state}
                         </small>
                     )}
                 </div>
 
                 <div>
-                    <label className="mb-1 block text-sm font-medium text-slate-600">
+                    <label className="mb-2 block text-sm font-semibold text-[#632274]">
                         Postal Code *
                     </label>
                     <input
@@ -540,14 +539,14 @@ export default function RegisterForm() {
                         className={inputClasses}
                     />
                     {formErrors.artist_postal_code && (
-                        <small className="text-xs text-red-600">
+                        <small className="mt-1 block text-xs font-medium text-red-700">
                             {formErrors.artist_postal_code}
                         </small>
                     )}
                 </div>
 
                 <div>
-                    <label className="mb-1 block text-sm font-medium text-slate-600">
+                    <label className="mb-2 block text-sm font-semibold text-[#632274]">
                         Country *
                     </label>
                     <Select
@@ -583,14 +582,14 @@ export default function RegisterForm() {
                         className="text-sm"
                     />
                     {formErrors.artist_country && (
-                        <small className="text-xs text-red-600">
+                        <small className="mt-1 block text-xs font-medium text-red-700">
                             {formErrors.artist_country}
                         </small>
                     )}
                 </div>
 
                 <div>
-                    <label className="mb-1 block text-sm font-medium text-slate-600">
+                    <label className="mb-2 block text-sm font-semibold text-[#632274]">
                         Password *
                     </label>
                     <input
@@ -602,13 +601,13 @@ export default function RegisterForm() {
                         className={inputClasses}
                     />
                     {formErrors.artist_password && (
-                        <small className="text-xs text-red-600">
+                        <small className="mt-1 block text-xs font-medium text-red-700">
                             {formErrors.artist_password}
                         </small>
                     )}
                 </div>
                 <div>
-                    <label className="mb-1 block text-sm font-medium text-slate-600">
+                    <label className="mb-2 block text-sm font-semibold text-[#632274]">
                         Confirm Password *
                     </label>
                     <input
@@ -620,7 +619,7 @@ export default function RegisterForm() {
                         className={inputClasses}
                     />
                     {formErrors.artist_password2 && (
-                        <small className="text-xs text-red-600">
+                        <small className="mt-1 block text-xs font-medium text-red-700">
                             {formErrors.artist_password2}
                         </small>
                     )}
@@ -631,11 +630,11 @@ export default function RegisterForm() {
                 <button
                     type="submit"
                     disabled={loading}
-                    className="group flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-fuchsia-500 to-purple-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-fuchsia-200 transition hover:scale-[1.01] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-300 disabled:cursor-not-allowed disabled:opacity-70"
+                    className="flex h-[58px] w-full items-center justify-center bg-[#e51669] px-8 text-[16px] font-semibold text-white transition hover:bg-[#cf125c] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-70"
                 >
                     {loading ? "Submitting..." : "Create account"}
                 </button>
-                <p className="text-center text-xs text-slate-400">
+                <p className="text-center text-xs font-medium text-[#8a3c64]">
                     We’ll send a confirmation email once your artistry hub is
                     live.
                 </p>

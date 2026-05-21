@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 
 const linkSections = [
@@ -36,9 +37,15 @@ export default function Footer() {
                     <div>
                         <Link
                             href="/"
-                            className="font-serif text-[88px] font-normal leading-none tracking-[-0.06em] text-[#632274] sm:text-[112px]"
+                            className="font-serif text-[88px] font-normal leading-none tracking-[-0.06em] text-[#632274] sm:text-[64px]"
                         >
-                            GlamSync<span className="text-[#e51669]">.</span>
+                            <Image
+                                src="/logo.png"
+                                alt="GlamSync Logo"
+                                width={185}
+                                height={40}
+                                priority
+                            />
                         </Link>
                         <p className="mt-9 max-w-[500px] text-[20px] font-medium leading-[1.45] text-[#8a3c64]">
                             The quiet operating system for makeup artists who

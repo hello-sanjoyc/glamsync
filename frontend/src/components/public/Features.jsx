@@ -10,39 +10,45 @@ import {
 const features = [
     {
         title: "Smart bookings",
-        copy: "Two-way calendar sync, automated reminders, and online booking that feels as polished as your service.",
+        copy: "Online booking, calendar sync — so clients book faster and your schedule stays clean.",
         icon: CalendarDays,
-        className: "lg:col-span-2 h-[360px]",
+        className: "h-[250px]",
     },
     {
         title: "Client CRM",
-        copy: "Faces, formulas, allergies, and preferences — every detail at your brush hand.",
+        copy: "Store client profiles, skin notes, allergies, shades, formulas, preferences, and past looks in one organized place.",
         icon: UsersRound,
-        className: "h-[360px]",
+        className: "lg:col-span-2 h-[250px]",
     },
     {
         title: "Invoicing & payments",
-        copy: "Branded invoices, deposits, and Apple Pay / card checkout. Get paid the day of the job.",
+        copy: "Send branded invoices, and accept payments without chasing clients manually.",
         icon: Receipt,
-        className: "h-[306px]",
+        className: "h-[250px]",
+    },
+    {
+        title: "Auto reminders",
+        copy: "Reduce no-shows with smart appointment reminders, and follow-up messages.",
+        icon: Camera,
+        className: "h-[250px]",
     },
     {
         title: "Editorial portfolio",
-        copy: "A magazine-grade gallery that books work for you. SEO-ready, drag-and-drop curated.",
+        copy: "Showcase your best bridal, and event looks in a polished SEO-ready gallery that turns visitors into bookings.",
         icon: Camera,
-        className: "h-[306px]",
+        className: "h-[250px]",
     },
     {
         title: "Marketing on autopilot",
-        copy: "Birthday offers, post-shoot follow-ups, win-back flows. Email + SMS, beautifully on-brand.",
+        copy: "Send birthday offers, post-service follow-ups, review requests, win-back campaigns, and SMS/email promotions automatically.",
         icon: Megaphone,
-        className: "h-[306px]",
+        className: "lg:col-span-2 h-[250px]",
     },
     {
         title: "Inventory & kit",
-        copy: "Track shades, batch numbers, expiry. Know what to repurchase before you run out.",
+        copy: "Track shades, batch numbers, expiry dates, and low-stock products so your kit is always job-ready.",
         icon: Package,
-        className: "lg:col-span-3 h-[306px]",
+        className: "h-[250px]",
     },
 ];
 
@@ -78,24 +84,26 @@ export default function Features() {
                             key={title}
                             className={`group flex flex-col border-b border-r border-[#efb7a7] px-[46px] py-[45px] transition-colors duration-300 hover:bg-[#f8e9e1] ${className}`}
                         >
-                            <Icon
-                                className="!h-[25px] !w-[25px] shrink-0 !text-[#250019] transition-colors duration-300 group-hover:!text-[#632274]"
-                                color="currentColor"
-                                fill="none"
-                                strokeWidth={1.55}
-                                stroke="currentColor"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                style={{
-                                    display: "block",
-                                    height: "25px",
-                                    width: "25px",
-                                }}
-                            />
-                            <h3 className="mt-[42px] font-serif text-[31px] font-normal leading-none tracking-[-0.02em] text-[#250019] transition-colors duration-300 group-hover:text-[#632274]">
-                                {title}
-                            </h3>
-                            <p className="max-w-[500px] pt-16 text-[18px] font-medium leading-[1.45] text-[#8a3c64] transition-colors duration-300 group-hover:text-[#8a3c64]">
+                            <div className="flex items-center">
+                                <Icon
+                                    className="!h-[25px] !w-[25px] shrink-0 !text-[#250019] transition-colors duration-300 group-hover:!text-[#632274]"
+                                    color="currentColor"
+                                    fill="none"
+                                    strokeWidth={1.55}
+                                    stroke="currentColor"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    style={{
+                                        display: "block",
+                                        height: "25px",
+                                        width: "25px",
+                                    }}
+                                />
+                                <h3 className="ml-4 font-serif text-[26px] font-normal leading-none tracking-[-0.02em] text-[#250019] transition-colors duration-300 group-hover:text-[#632274]">
+                                    {title}
+                                </h3>
+                            </div>
+                            <p className=" pt-8 text-[18px] font-medium leading-[1.45] text-[#8a3c64] transition-colors duration-300 group-hover:text-[#8a3c64]">
                                 {copy}
                             </p>
                         </article>

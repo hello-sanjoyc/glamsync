@@ -134,7 +134,7 @@ export default function Header() {
                             onClick={() => setMenuOpen(false)}
                             className="inline-flex h-[52px] items-center gap-2 bg-[#410825] px-6 text-[16px] font-medium leading-none text-white"
                         >
-                            Join Waitlist
+                            Register
                             <ArrowUpRight
                                 className="h-[17px] w-[17px]"
                                 strokeWidth={1.8}

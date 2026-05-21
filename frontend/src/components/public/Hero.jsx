@@ -97,7 +97,7 @@ export default function Hero() {
                             Today · Friday
                         </p>
                         <p className="mt-5 font-serif text-[25px] font-normal leading-none text-[#632274] lg:text-[34px]">
-                            7 bookings - &#8377;1,840
+                            7 bookings - &#8377;32,840
                         </p>
                         <div className="mt-6 h-px bg-[#efb7a7]" />
                         <div className="mt-5 space-y-3 text-[14px] text-[#241018] lg:text-[18px]">

@@ -54,6 +54,20 @@ button {
     cursor: pointer;
 }
 
+.scrolling-text-track {
+    animation: scrolling-text-marquee 28s linear infinite;
+}
+
+@keyframes scrolling-text-marquee {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-33.333%);
+    }
+}
+
 svg.lucide {
     color: var(--color-purple-600);
 }

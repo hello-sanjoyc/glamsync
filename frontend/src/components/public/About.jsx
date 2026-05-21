@@ -21,55 +21,53 @@ const stats = [
 
 export default function About() {
     return (
-        <section
-            id="about"
-            className="relative overflow-hidden bg-gradient-to-br from-pink-50 via-white to-purple-50"
-        >
-            <div className="pointer-events-none absolute -left-12 top-16 h-72 w-72 rounded-[45%] bg-gradient-to-br from-purple-200 via-fuchsia-100 to-white opacity-70 blur-3xl" />
-            <div className="pointer-events-none absolute right-0 top-24 h-80 w-80 rounded-[50%] bg-gradient-to-br from-amber-100 via-white to-pink-100 opacity-70 blur-[160px]" />
-            <div className="pointer-events-none absolute inset-x-1/3 bottom-10 hidden h-64 rounded-[45%] bg-gradient-to-br from-sky-100 via-white to-purple-100 opacity-70 blur-[130px] lg:block" />
-
-            <div className="relative mx-auto w-5/6 px-4 py-28 sm:px-6 lg:px-8">
-                <div className="text-center">
-                    <p className="text-xs uppercase tracking-[0.45em] text-slate-400">
-                        Why BeautiCal
-                    </p>
-                    <h2 className="mt-4 text-4xl font-semibold text-slate-900">
-                        Makeup scheduling that feels as refined as your
-                        artistry.
-                    </h2>
-                    <p className="mt-4 text-base text-slate-600">
+        <section id="about" className="overflow-hidden bg-[#fbf3ed]">
+            <div className="mx-auto w-full max-w-[1416px] px-8 py-24 lg:py-[112px]">
+                <div className="grid gap-10 lg:grid-cols-[760px_420px] lg:items-end lg:justify-between">
+                    <div>
+                        <p className="text-[13px] font-semibold uppercase leading-none tracking-[0.34em] text-[#8a3c64]">
+                            Why GlamSync
+                        </p>
+                        <h2 className="mt-7 max-w-[760px] font-serif text-[48px] font-normal leading-[1.06] tracking-[-0.035em] text-[#632274] sm:text-[57px]">
+                            Makeup scheduling that feels as refined as your
+                            artistry.
+                        </h2>
+                    </div>
+                    <p className="max-w-[420px] text-[18px] font-medium leading-[1.55] text-[#8a3c64]">
                         The same glow from the login/register experience carries
                         into operations: gradients, glass, and purposeful motion
                         that keep clients inspired and teams synchronized.
                     </p>
                 </div>
 
-                <div className="mt-14 grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
-                    <article className="space-y-6 rounded-[32px] border border-slate-100 bg-white/90 p-8 text-left shadow-2xl backdrop-blur">
-                        <p className="text-lg text-slate-700">
-                            BeautiCal emerged from artists spending more time
-                            juggling calendars than crafting iconic looks. We
-                            set out to mirror the luxury of in-studio
-                            experiences inside software so every click feels
-                            curated.
-                        </p>
-                        <p className="text-lg text-slate-700">
-                            Whether you lead a bridal collective, manage agency
-                            rosters, or consult across continents, BeautiCal
-                            keeps prep notes, kit hygiene, payments, and clients
-                            synced in one dreamy command center.
-                        </p>
-                        <div className="grid gap-4 sm:grid-cols-3">
+                <div className="mt-[78px] grid border-l border-t border-[#efb7a7] lg:grid-cols-[1.25fr_0.75fr]">
+                    <article className="border-b border-r border-[#efb7a7] p-10 lg:p-[48px]">
+                        <div className="max-w-[760px] space-y-6">
+                            <p className="text-[20px] font-medium leading-[1.55] text-[#8a3c64]">
+                                GlamSync emerged from artists spending more time
+                                juggling calendars than crafting iconic looks.
+                                We set out to mirror the luxury of in-studio
+                                experiences inside software so every click feels
+                                curated.
+                            </p>
+                            <p className="text-[20px] font-medium leading-[1.55] text-[#8a3c64]">
+                                Whether you lead a bridal collective, manage
+                                agency rosters, or consult across continents,
+                                GlamSync keeps prep notes, kit hygiene,
+                                payments, and clients synced in one dreamy
+                                command center.
+                            </p>
+                        </div>
+                        <div className="mt-16 grid border-l border-t border-[#efb7a7] sm:grid-cols-3">
                             {stats.map((stat) => (
                                 <div
                                     key={stat.label}
-                                    className="rounded-[24px] bg-gradient-to-br from-purple-600 via-fuchsia-500 to-orange-400 p-4 text-white shadow-lg"
+                                    className="border-b border-r border-[#efb7a7] p-6"
                                 >
-                                    <p className="text-3xl font-semibold">
+                                    <p className="font-serif text-[42px] font-normal leading-none tracking-[-0.04em] text-[#632274]">
                                         {stat.value}
                                     </p>
-                                    <p className="text-xs uppercase tracking-[0.35em] text-white/80">
+                                    <p className="mt-4 text-[11px] font-semibold uppercase leading-[1.5] tracking-[0.26em] text-[#8a3c64]">
                                         {stat.label}
                                     </p>
                                 </div>
@@ -77,36 +75,37 @@ export default function About() {
                         </div>
                     </article>
 
-                    <aside className="space-y-4">
+                    <aside className="grid">
                         {highlights.map((item) => (
                             <div
                                 key={item.title}
-                                className="rounded-[28px] border border-white/40 bg-white/80 p-6 text-left shadow-xl backdrop-blur"
+                                className="min-h-[196px] border-b border-r border-[#efb7a7] p-10 lg:p-[48px]"
                             >
-                                <p className="text-xs uppercase tracking-[0.4em] text-slate-400">
+                                <p className="text-[13px] font-semibold uppercase leading-none tracking-[0.34em] text-[#8a3c64]">
                                     {item.title}
                                 </p>
-                                <p className="mt-3 text-base text-slate-700">
+                                <p className="mt-6 text-[18px] font-medium leading-[1.5] text-[#8a3c64]">
                                     {item.copy}
                                 </p>
                             </div>
                         ))}
-                        <div className="rounded-[28px] bg-gradient-to-br from-purple-600 via-fuchsia-500 to-orange-400 p-6 text-white shadow-2xl">
-                            <p className="text-xs uppercase tracking-[0.35em] text-white/70">
-                                Community promise
-                            </p>
-                            <p className="mt-3 text-lg font-semibold">
-                                We co-build every release with working artists
-                                so the product always honors real kits, real
-                                clients, real glam.
-                            </p>
-                            <p className="mt-4 text-sm text-white/80">
-                                Join our beta salons and get early access to
-                                look-library sharing, wholesale restock
-                                tracking, and more.
-                            </p>
-                        </div>
                     </aside>
+                </div>
+
+                <div className="bg-[#410825] p-10 text-white lg:min-h-[360px] lg:p-[48px]">
+                    <p className="text-[13px] font-semibold uppercase leading-none tracking-[0.34em] text-white/70">
+                        Community promise
+                    </p>
+                    <p className="mt-8 max-w-[1220px] font-serif text-[31px] font-normal leading-[1.15] tracking-[-0.02em] lg:text-[36px]">
+                        We co-build every release with working artists so the
+                        product always honors real kits, real clients, real
+                        glam.
+                    </p>
+                    <p className="mt-24 max-w-[900px] text-[16px] font-medium leading-[1.55] text-white/70 lg:mt-28">
+                        Join our beta salons and get early access to
+                        look-library sharing, wholesale restock tracking, and
+                        more.
+                    </p>
                 </div>
             </div>
         </section>

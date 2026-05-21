@@ -1,152 +1,117 @@
 "use client";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import RatingStars from "./RatingStars";
 
-const glamBadges = [
-    "Bridal teams",
-    "Editorial shoots",
-    "Kit tracking",
-    "Client briefs",
-];
+import { ArrowRight, Star } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 export default function Hero() {
     const router = useRouter();
 
     const handleGetStarted = () => router.push("/register");
 
+    const handleHowItWorks = () => {
+        const el = document.getElementById("features");
+        el?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
     return (
         <section
             id="hero"
-            className="relative overflow-hidden bg-gradient-to-br from-pink-50 via-white to-purple-50"
+            className="relative overflow-hidden bg-[#fbf3ed] pt-[94px]"
         >
-            <div className="pointer-events-none absolute -left-10 top-20 h-72 w-72 rounded-[45%] bg-gradient-to-br from-purple-200 via-fuchsia-100 to-white opacity-70 blur-3xl" />
-            <div className="pointer-events-none absolute right-0 top-32 h-96 w-96 rounded-[50%] bg-gradient-to-br from-fuchsia-200 via-purple-100 to-amber-100 opacity-70 blur-[150px]" />
-            <div className="pointer-events-none absolute inset-x-1/3 bottom-0 hidden h-64 rounded-[40%] bg-gradient-to-br from-amber-100 via-white to-pink-100 opacity-90 blur-[140px] md:block" />
+            <div className="mx-auto grid min-h-[calc(100vh-94px)] w-full max-w-[1416px] items-center gap-14 px-8 py-16 lg:grid-cols-[0.86fr_1.14fr] lg:py-20">
+                <div className="max-w-[735px]">
+                    <div className="mb-12 flex items-center gap-4 text-[13px] font-semibold uppercase leading-none tracking-[0.32em] text-[#e51669]">
+                        <span className="h-px w-[46px] bg-[#e51669]" />
+                        <span>The studio OS for makeup artists</span>
+                    </div>
 
-            <div className="relative mx-auto flex min-h-screen w-5/6 items-center px-4 py-20 sm:px-6 lg:px-8">
-                <div className="grid items-start gap-12 lg:grid-cols-[1.05fr_0.95fr]">
-                    <div className="relative space-y-8 text-left">
-                        <p className="text-xs uppercase tracking-[0.45em] text-slate-400">
-                            Artist command center
-                        </p>
-                        <h1 className="text-4xl font-semibold leading-tight text-slate-900 md:text-5xl">
-                            Manage every glam session with the same polish your
-                            clients feel on set.
-                        </h1>
-                        <p className="text-base text-slate-600">
-                            GlamSync keeps bridal timelines, editorial look
-                            books, kit cleaning notes, and premium bookings
-                            organized in one luxurious workspace that mirrors
-                            the login/register aesthetic.
-                        </p>
+                    <h1 className="font-serif text-[48px] font-normal leading-[0.98] tracking-[-0.03em] text-[#632274] sm:text-[62px] lg:text-[72px]">
+                        Run the{" "}
+                        <span className="italic text-[#e51669]">artistry</span>,
+                        <br />
+                        we&apos;ll run the
+                        <br />
+                        <span className="italic">business.</span>
+                    </h1>
 
-                        {/* <div className="flex flex-wrap gap-3">
-                            {glamBadges.map((badge) => (
-                                <span
-                                    key={badge}
-                                    className="rounded-3xl border border-slate-200/70 bg-white/70 px-4 py-2 text-sm font-medium text-slate-600 shadow-sm backdrop-blur"
-                                >
-                                    {badge}
-                                </span>
-                            ))}
-                        </div> */}
+                    <p className="mt-12 max-w-[680px] text-[21px] font-normal leading-[1.45] text-[#8a3c64]">
+                        GlamSync is the all-in-one studio platform built for
+                        independent makeup artists. Bookings, client records,
+                        invoicing, and a portfolio that sells - in one elegant
+                        workspace.
+                    </p>
 
-                        <div className="flex flex-col items-start gap-4 sm:flex-row">
-                            <button
-                                onClick={handleGetStarted}
-                                className="w-full rounded-full bg-gradient-to-r from-fuchsia-500 to-purple-500 px-8 py-3 text-center text-sm font-semibold text-white shadow-lg shadow-fuchsia-200 transition hover:opacity-90 sm:w-auto"
-                            >
-                                Start free trial
-                            </button>
-                            <Link
-                                href="/login"
-                                className="w-full rounded-full border border-slate-200 px-8 py-3 text-center text-sm font-semibold text-slate-700 transition hover:border-purple-200 hover:text-purple-600 sm:w-auto"
-                            >
-                                Sign in instead
-                            </Link>
+                    <div className="mt-12 flex flex-col gap-5 sm:flex-row">
+                        <button
+                            onClick={handleGetStarted}
+                            className="inline-flex h-[64px] items-center justify-center gap-3 bg-[#e51669] px-9 text-[16px] font-semibold text-white transition hover:bg-[#cf125c]"
+                        >
+                            Start free trial
+                            <ArrowRight
+                                className="h-[18px] w-[18px]"
+                                strokeWidth={1.8}
+                                style={{ color: "#ffffff" }}
+                            />
+                        </button>
+                        <button
+                            onClick={handleHowItWorks}
+                            className="inline-flex h-[64px] items-center justify-center border border-[#632274] px-9 text-[16px] font-semibold text-[#632274] transition hover:bg-[#f6e7df]"
+                        >
+                            See how it works
+                        </button>
+                    </div>
+
+                    {/* <div className="mt-14 flex flex-wrap items-center gap-8">
+                        <div className="flex -space-x-3">
+                            <span className="h-10 w-10 rounded-full border-2 border-[#fbf3ed] bg-[url('/avatar.png')] bg-cover bg-center" />
+                            <span className="h-10 w-10 rounded-full border-2 border-[#fbf3ed] bg-[#d78155]" />
+                            <span className="h-10 w-10 rounded-full border-2 border-[#fbf3ed] bg-[url('/hero_image.jpg')] bg-cover bg-center" />
                         </div>
-
-                        {/* <div className="flex flex-wrap items-center gap-4 rounded-[28px] border border-slate-200/70 bg-white/80 p-4 shadow-lg backdrop-blur">
-                            <div className="flex -space-x-2">
-                                {[...Array(5)].map((_, index) => (
-                                    <div
-                                        key={`avatar-${index}`}
-                                        className="h-10 w-10 rounded-full border-2 border-white bg-gradient-to-br from-purple-500 to-fuchsia-500"
+                        <div>
+                            <div className="flex gap-1">
+                                {Array.from({ length: 5 }).map((_, index) => (
+                                    <Star
+                                        key={index}
+                                        className="h-4 w-4 fill-[#632274]"
+                                        strokeWidth={0}
+                                        style={{ color: "#632274" }}
                                     />
                                 ))}
                             </div>
-                            <div>
-                                <p className="text-sm font-semibold text-slate-900">
-                                    2,500+ artists onboarded
-                                </p>
-                                <div className="flex items-center text-xs text-slate-500">
-                                    <RatingStars rating={5} />
-                                    <span className="ml-2">
-                                        5.0 average reviews
-                                    </span>
-                                </div>
-                            </div>
-                            <div className="ml-auto text-right">
-                                <p className="text-3xl font-semibold text-slate-900">
-                                    92%
-                                </p>
-                                <p className="text-xs uppercase tracking-[0.3em] text-slate-500">
-                                    faster bookings
-                                </p>
-                            </div>
-                        </div> */}
-                    </div>
+                            <p className="mt-2 text-[13px] font-medium text-[#8a3c64]">
+                                Trusted by 3,200+ artists worldwide
+                            </p>
+                        </div>
+                    </div> */}
+                </div>
 
-                    <div className="relative">
-                        <div className="pointer-events-none absolute -inset-6 -z-10 rounded-[32px] bg-gradient-to-r from-purple-200/40 via-rose-100/40 to-amber-100/40 blur-2xl" />
-                        <div className="rounded-[32px] border border-white/70 bg-white/90 p-6 shadow-2xl backdrop-blur">
-                            {/* <div className="space-y-4">
-                                <div className="flex items-center justify-between rounded-2xl bg-slate-50 p-4">
-                                    <div>
-                                        <p className="text-xs uppercase tracking-[0.35em] text-slate-400">
-                                            Live today
-                                        </p>
-                                        <p className="text-2xl font-semibold text-slate-900">
-                                            42 stunning looks
-                                        </p>
-                                    </div>
-                                    <span className="rounded-full bg-slate-900/90 px-4 py-2 text-xs font-semibold text-white">
-                                        synced
-                                    </span>
-                                </div>
-                                <div className="rounded-2xl border border-slate-100 bg-white p-4">
-                                    <p className="text-sm font-semibold text-slate-900">
-                                        Kit readiness
-                                    </p>
-                                    <p className="text-sm text-slate-500">
-                                        Brushes sanitized • palettes packed
-                                    </p>
-                                    <div className="mt-4 h-2 rounded-full bg-slate-100">
-                                        <div
-                                            className="h-2 rounded-full bg-gradient-to-r from-fuchsia-500 to-purple-500"
-                                            style={{ width: "78%" }}
-                                        />
-                                    </div>
-                                </div>
-                                <div className="rounded-[28px] bg-gradient-to-br from-purple-600 via-fuchsia-500 to-orange-400 p-4 text-white shadow-lg">
-                                    <p className="text-xs uppercase tracking-[0.35em] text-white/70">
-                                        upcoming bridal party
-                                    </p>
-                                    <p className="mt-2 text-3xl font-semibold">
-                                        June 24 • Mumbai
-                                    </p>
-                                    <p className="text-sm text-white/80">
-                                        7 looks • 3 assistants • dual locations
-                                    </p>
-                                </div>
-                            </div> */}
-                            <div className="mt-0 overflow-hidden rounded-[28px]">
-                                <img
-                                    src="/hero_image.jpg"
-                                    alt="Makeup artist"
-                                    className="h-92 w-full rounded-[28px] object-cover shadow-xl"
-                                />
+                <div className="relative w-full max-w-[620px] justify-self-center lg:justify-self-end">
+                    <img
+                        src="/hero_image.jpg"
+                        alt="Makeup artist applying makeup"
+                        className="h-[520px] w-full object-cover object-center lg:h-[585px]"
+                    />
+
+                    <div className="absolute -bottom-8 left-1/2 w-[300px] -translate-x-1/2 border border-[#efb7a7] bg-[#fbf3ed] px-6 py-6 shadow-[0_18px_45px_rgba(74,36,55,0.12)] sm:left-[-62px] sm:w-[360px] sm:translate-x-0 lg:w-[390px] lg:px-8 lg:py-8">
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.34em] text-[#8a3c64] lg:text-[13px]">
+                            Today · Friday
+                        </p>
+                        <p className="mt-5 font-serif text-[25px] font-normal leading-none text-[#632274] lg:text-[34px]">
+                            7 bookings - &#8377;1,840
+                        </p>
+                        <div className="mt-6 h-px bg-[#efb7a7]" />
+                        <div className="mt-5 space-y-3 text-[14px] text-[#241018] lg:text-[18px]">
+                            <div className="flex items-center justify-between gap-4">
+                                <span>10:00 · Bridal trial</span>
+                                <span className="text-[#8a3c64]">Maya</span>
+                            </div>
+                            <div className="flex items-center justify-between gap-4">
+                                <span>14:30 · Editorial</span>
+                                <span className="text-[#8a3c64]">Iris</span>
+                            </div>
+                            <div className="flex items-center justify-between gap-4">
+                                <span>18:00 · Evening glam</span>
+                                <span className="text-[#8a3c64]">Noor</span>
                             </div>
                         </div>
                     </div>

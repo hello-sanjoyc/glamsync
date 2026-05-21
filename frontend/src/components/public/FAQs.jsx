@@ -1,5 +1,4 @@
 "use client";
-import Link from "next/link";
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 
@@ -246,90 +245,56 @@ export default function FAQs() {
     };
 
     return (
-        <section
-            id="faqs"
-            className="relative overflow-hidden bg-gradient-to-br from-purple-50 via-white to-rose-50"
-        >
-            <div className="pointer-events-none absolute left-0 top-16 h-72 w-72 rounded-[45%] bg-gradient-to-br from-purple-200 via-fuchsia-100 to-white opacity-70 blur-3xl" />
-            <div className="pointer-events-none absolute right-0 top-24 h-80 w-80 rounded-[50%] bg-gradient-to-br from-amber-100 via-white to-pink-100 opacity-70 blur-[150px]" />
-            <div className="pointer-events-none absolute inset-x-1/3 bottom-10 hidden h-64 rounded-[45%] bg-gradient-to-br from-sky-100 via-white to-purple-100 opacity-70 blur-[130px] lg:block" />
-
-            <div className="relative mx-auto w-5/6 px-4 py-28 sm:px-6 lg:px-8">
-                <div className="text-center">
-                    <p className="text-xs uppercase tracking-[0.45em] text-slate-400">
+        <section id="faqs" className="overflow-hidden bg-[#fbf3ed]">
+            <div className="mx-auto w-full max-w-[1416px] px-8 py-24 lg:py-[112px]">
+                <div className="mb-16 w-full">
+                    <p className="text-[13px] font-semibold uppercase leading-none tracking-[0.34em] text-[#8a3c64]">
                         FAQ
                     </p>
-                    <h2 className="mt-4 text-4xl font-semibold text-slate-900">
+                    <h2 className="mt-7 w-full font-serif text-[48px] font-normal leading-[1.06] tracking-[-0.035em] text-[#632274] sm:text-[57px]">
                         Everything artists ask before signing in.
                     </h2>
-                    <p className="mt-4 text-base text-slate-600">
+                    <p className="mt-6 w-full text-[18px] font-medium leading-[1.55] text-[#8a3c64]">
                         Same dreamy gradients, glass shells, and polished
                         language from the auth flow carry through this support
                         section.
                     </p>
                 </div>
-
-                <div className="mt-12 space-y-4">
+                <div className="w-full">
                     {faqs.map((faq, index) => {
                         const isOpen = openIndex === index;
                         return (
                             <div
                                 key={faq.question}
-                                className={`rounded-[28px] border p-4 shadow-xl backdrop-blur transition ${
-                                    isOpen
-                                        ? "border-purple-200 bg-white"
-                                        : "border-white/40 bg-white/70 hover:border-purple-100"
-                                }`}
+                                className="border-b border-[#efb7a7]"
                             >
                                 <button
                                     type="button"
                                     onClick={() => toggleAccordion(index)}
                                     aria-expanded={isOpen}
-                                    className="flex w-full items-center justify-between text-left"
+                                    className="flex min-h-[104px] w-full items-center justify-between gap-8 text-left"
                                 >
-                                    <span className="text-lg font-semibold text-slate-900">
+                                    <span className="font-serif text-[26px] font-normal leading-[1.15] tracking-[-0.02em] text-[#632274] sm:text-[31px]">
                                         {faq.question}
                                     </span>
-                                    <span
-                                        className={`flex h-9 w-9 items-center justify-center rounded-full border text-slate-600 transition ${
-                                            isOpen
-                                                ? "border-purple-200 bg-purple-50 text-purple-600"
-                                                : "border-slate-200"
-                                        }`}
-                                    >
+                                    <span className="flex h-8 w-8 shrink-0 items-center justify-center">
                                         <ChevronDown
-                                            className={`h-5 w-5 transition-transform ${
+                                            className={`h-[18px] w-[18px] transition-transform ${
                                                 isOpen ? "rotate-180" : ""
                                             }`}
+                                            strokeWidth={1.8}
+                                            style={{ color: "#8a3c64" }}
                                         />
                                     </span>
                                 </button>
                                 {isOpen && (
-                                    <div className="mt-4 border-t border-slate-100 pt-4 text-base text-slate-600">
+                                    <div className="pb-8 pr-12 text-[17px] font-medium leading-[1.6] text-[#8a3c64]">
                                         {faq.answer}
                                     </div>
                                 )}
                             </div>
                         );
                     })}
-                </div>
-
-                <div className="mt-12 flex flex-col items-center gap-4 rounded-[32px] border border-white/40 bg-white/80 p-6 text-center shadow-2xl backdrop-blur sm:flex-row sm:justify-between">
-                    <div>
-                        <p className="text-xs uppercase tracking-[0.4em] text-slate-400">
-                            Still curious?
-                        </p>
-                        <p className="text-sm text-slate-600">
-                            Our concierge team replies within a business day
-                            with kit-tested answers.
-                        </p>
-                    </div>
-                    <Link
-                        href="mailto:hello@beautical.studio"
-                        className="rounded-full bg-gradient-to-r from-fuchsia-500 to-purple-500 px-8 py-3 text-sm font-semibold text-white shadow-lg shadow-fuchsia-500/40 transition hover:opacity-90"
-                    >
-                        Email support
-                    </Link>
                 </div>
             </div>
         </section>

@@ -59,8 +59,8 @@ export default function RegisterForm() {
             backgroundColor: state.isSelected
                 ? "#410825"
                 : state.isFocused
-                ? "#f8e9e1"
-                : "transparent",
+                  ? "#f8e9e1"
+                  : "transparent",
             color: state.isSelected ? "#ffffff" : "#250019",
             fontWeight: state.isSelected ? 600 : 500,
         }),
@@ -132,7 +132,7 @@ export default function RegisterForm() {
                 setCountryLoading(true);
                 const response = await apiRequest(
                     API_ENDPOINTS.GEO_LOCATION,
-                    "GET"
+                    "GET",
                 );
 
                 if (response) {
@@ -152,9 +152,6 @@ export default function RegisterForm() {
                 }
             } catch (err) {
                 console.error("Failed to fetch IP related data:", err.message);
-                setError(
-                    "Unable to load data from IP address. Please try again later."
-                );
             } finally {
                 setCountryLoading(false);
             }
@@ -169,7 +166,7 @@ export default function RegisterForm() {
                 setCountryLoading(true);
                 const response = await apiRequest(
                     API_ENDPOINTS.COUNTRIES,
-                    "GET"
+                    "GET",
                 );
 
                 if (response?.data && Array.isArray(response.data)) {
@@ -562,7 +559,7 @@ export default function RegisterForm() {
                                     label: c.country_name,
                                 }))
                                 .find(
-                                    (opt) => opt.value === form.artist_country
+                                    (opt) => opt.value === form.artist_country,
                                 ) || null
                         }
                         isLoading={countryLoading}

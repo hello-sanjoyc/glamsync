@@ -27,7 +27,7 @@ export default function ProtectedLayout({ children }) {
             <SubscriptionProvider>
                 <div
                     className={`min-h-screen ${
-                        theme === "dark" ? "bg-gray-950" : "bg-purple-50"
+                        theme === "dark" ? "bg-gray-950" : "bg-[#fbf3ed]"
                     }`}
                 >
                     <Navbar

@@ -1,4 +1,4 @@
-import { Menu, Sun, Moon, Bell, User, Settings, LogOut } from "lucide-react";
+import { Menu, Sun, Moon, User, LogOut } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { apiRequest } from "@/lib/apiClient";
@@ -73,7 +73,7 @@ export default function Topbar({ onToggleSidebar, theme, onToggleTheme }) {
             className={`fixed top-0 z-30 w-full border-b ${
                 isDark
                     ? "bg-gray-900 border-gray-700"
-                    : "bg-purple-100 border-purple-200"
+                    : "bg-[#fbf3ed] border-[#e9b9ad]"
             }`}
         >
             <div className="px-3 py-3 lg:px-5 lg:pl-3">
@@ -85,7 +85,7 @@ export default function Topbar({ onToggleSidebar, theme, onToggleTheme }) {
                             className={`inline-flex items-center p-2 text-sm rounded-lg lg:hidden focus:outline-none focus:ring-2 ${
                                 isDark
                                     ? "text-gray-400 hover:bg-gray-800 focus:ring-gray-600"
-                                    : "text-gray-500 hover:bg-gray-100 focus:ring-gray-200"
+                                    : "text-[#632274] hover:bg-[#f6e7df] focus:ring-[#efb7a7]"
                             }`}
                         >
                             <Menu className="w-6 h-6" />
@@ -95,7 +95,7 @@ export default function Topbar({ onToggleSidebar, theme, onToggleTheme }) {
                             className={`hidden lg:inline-flex items-center p-2 text-sm rounded-lg focus:outline-none focus:ring-2 ${
                                 isDark
                                     ? "text-gray-400 hover:bg-gray-800 focus:ring-gray-600"
-                                    : "text-gray-500 hover:bg-gray-100 focus:ring-gray-200"
+                                    : "text-[#632274] hover:bg-[#f6e7df] focus:ring-[#efb7a7]"
                             }`}
                         >
                             <Menu className="w-6 h-6" />
@@ -110,7 +110,7 @@ export default function Topbar({ onToggleSidebar, theme, onToggleTheme }) {
                             className={`p-2 rounded-lg transition-colors ${
                                 isDark
                                     ? "text-gray-300 hover:bg-gray-700"
-                                    : "text-purple-500 hover:bg-purple-300"
+                                    : "text-[#e51669] hover:bg-[#f6e7df]"
                             }`}
                         >
                             {isDark ? (
@@ -129,7 +129,7 @@ export default function Topbar({ onToggleSidebar, theme, onToggleTheme }) {
                                 className={`relative p-2 rounded-lg transition-colors ${
                                     isDark
                                         ? "text-gray-300 hover:bg-gray-700"
-                                        : "text-purple-500 hover:bg-purple-300"
+                                        : "text-[#632274] hover:bg-[#f6e7df]"
                                 }`}
                             >
                                 <Bell className="w-5 h-5" />
@@ -141,21 +141,21 @@ export default function Topbar({ onToggleSidebar, theme, onToggleTheme }) {
                                     className={`absolute right-0 mt-2 w-80 rounded-lg shadow-lg overflow-hidden ${
                                         isDark
                                             ? "bg-gray-800 border border-gray-700"
-                                            : "bg-white border border-gray-200"
+                                            : "bg-[#fff8f3] border border-[#efb7a7]"
                                     }`}
                                 >
                                     <div
                                         className={`px-4 py-3 border-b ${
                                             isDark
                                                 ? "border-gray-700"
-                                                : "border-gray-200"
+                                                : "border-[#efb7a7]"
                                         }`}
                                     >
                                         <h3
                                             className={`font-semibold ${
                                                 isDark
                                                     ? "text-white"
-                                                    : "text-gray-900"
+                                                    : "text-[#241018]"
                                             }`}
                                         >
                                             Notifications
@@ -232,10 +232,16 @@ export default function Topbar({ onToggleSidebar, theme, onToggleTheme }) {
                                 className={`flex items-center p-2 rounded-lg transition-colors ${
                                     isDark
                                         ? "text-gray-300 hover:bg-gray-700"
-                                        : "text-purple-500 hover:bg-purple-300"
+                                        : "text-[#632274] hover:bg-[#f6e7df]"
                                 }`}
                             >
-                                <div className="w-8 h-8 rounded-full flex items-center justify-center overflow-hidden">
+                                <div
+                                    className={`w-8 h-8 rounded-full flex items-center justify-center overflow-hidden ${
+                                        artistLogo
+                                            ? ""
+                                            : "bg-[#e51669] text-white"
+                                    }`}
+                                >
                                     {artistLogo ? (
                                         <img
                                             src={artistLogo}
@@ -276,7 +282,7 @@ export default function Topbar({ onToggleSidebar, theme, onToggleTheme }) {
                                             className={`text-xs ${
                                                 isDark
                                                     ? "text-gray-400"
-                                                    : "text-gray-500"
+                                                    : "text-[#8a3c64]"
                                             }`}
                                         >
                                             {planName || "Plan unavailable"}
@@ -288,7 +294,7 @@ export default function Topbar({ onToggleSidebar, theme, onToggleTheme }) {
                                         className={`flex items-center px-4 py-3 text-sm transition-colors ${
                                             isDark
                                                 ? "text-gray-300 hover:bg-gray-700"
-                                                : "text-purple-500 hover:bg-purple-300"
+                                                : "text-[#632274] hover:bg-[#f6e7df]"
                                         }`}
                                     >
                                         <User className="w-4 h-4 mr-3" />
@@ -311,7 +317,7 @@ export default function Topbar({ onToggleSidebar, theme, onToggleTheme }) {
                                         className={`flex items-center px-4 py-3 text-sm border-t transition-colors ${
                                             isDark
                                                 ? "text-gray-300 hover:bg-gray-700 border-gray-700"
-                                                : "text-gray-700 hover:bg-gray-100 border-gray-200"
+                                                : "text-[#632274] hover:bg-[#f6e7df] border-[#efb7a7]"
                                         }`}
                                     >
                                         <LogOut className="w-4 h-4 mr-3" />

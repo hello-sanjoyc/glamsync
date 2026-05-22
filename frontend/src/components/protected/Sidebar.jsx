@@ -43,14 +43,14 @@ export default function Sidebar({ isOpen, theme }) {
             } lg:translate-x-0 ${
                 isDark
                     ? "bg-gray-900 border-gray-700"
-                    : "bg-purple-100 border-purple-200"
+                    : "bg-[#fbf3ed] border-[#e9b9ad]"
             } border-r w-64`}
         >
             <div className="h-full px-3 py-4 overflow-y-auto">
                 {/* Header */}
                 <div
                     className={`flex items-center justify-center mb-8 pt-2 pb-4 ${
-                        isDark ? "text-white" : "text-gray-800"
+                        isDark ? "text-white" : "text-[#241018]"
                     }`}
                 >
                     <h1 className="text-2xl font-bold">
@@ -71,7 +71,7 @@ export default function Sidebar({ isOpen, theme }) {
                             className={`flex items-center p-3 rounded-lg group transition-colors ${
                                 isDark
                                     ? "text-white hover:bg-gray-800"
-                                    : "text-gray-700 hover:bg-purple-300"
+                                    : "text-[#632274] hover:bg-[#f6e7df]"
                             }`}
                         >
                             <Icons.Group className="w-5 h-5 flex-shrink-0" />
@@ -85,7 +85,7 @@ export default function Sidebar({ isOpen, theme }) {
                             className={`flex items-center p-3 rounded-lg group transition-colors ${
                                 isDark
                                     ? "text-white hover:bg-gray-800"
-                                    : "text-gray-700 hover:bg-purple-300"
+                                    : "text-[#632274] hover:bg-[#f6e7df]"
                             }`}
                         >
                             <Icons.Users className="w-5 h-5 flex-shrink-0" />
@@ -132,7 +132,7 @@ export default function Sidebar({ isOpen, theme }) {
                             className={`flex items-center p-3 rounded-lg group transition-colors ${
                                 isDark
                                     ? "text-white hover:bg-gray-800"
-                                    : "text-gray-700 hover:bg-purple-300"
+                                    : "text-[#632274] hover:bg-[#f6e7df]"
                             }`}
                         >
                             <Icons.PhoneIncoming className="w-5 h-5 flex-shrink-0" />
@@ -146,7 +146,7 @@ export default function Sidebar({ isOpen, theme }) {
                             className={`flex items-center p-3 rounded-lg group transition-colors ${
                                 isDark
                                     ? "text-white hover:bg-gray-800"
-                                    : "text-gray-700 hover:bg-purple-300"
+                                    : "text-[#632274] hover:bg-[#f6e7df]"
                             }`}
                         >
                             <Icons.BarChart3 className="w-5 h-5 flex-shrink-0" />
@@ -196,7 +196,7 @@ function SidebarGroup({
                 className={`flex items-center justify-between w-full p-3 rounded-lg group transition-colors ${
                     isDark
                         ? "text-white hover:bg-gray-800"
-                        : "text-gray-700 hover:bg-purple-300"
+                        : "text-[#632274] hover:bg-[#f6e7df]"
                 }`}
             >
                 <div className="flex items-center">
@@ -224,7 +224,7 @@ function SidebarGroup({
                             className={`flex items-center p-2 rounded-lg transition-colors ${
                                 isDark
                                     ? "text-white hover:bg-gray-800"
-                                    : "text-gray-700 hover:bg-purple-300"
+                                    : "text-[#8a3c64] hover:bg-[#f6e7df]"
                             }`}
                         >
                             <Icons.Squircle className="w-3 h-3 flex-shrink-0 font-bold" />

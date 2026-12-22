@@ -1,0 +1,5 @@
+import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumbNode, graph } from "@/lib/schema";
+export const metadata = pageMetadata("/privacy", "GlamSync Privacy Information", "Read how the GlamSync frontend demonstration handles sample account information locally in the browser. Production policy details require owner review.", false);
+export default function PrivacyPage() { return <><JsonLd data={graph(breadcrumbNode([{ name: "Home", path: "/" }, { name: "Privacy", path: "/privacy" }]))}/><section className="container-page max-w-3xl py-20"><span className="text-xs font-bold uppercase tracking-[.2em] text-rosePrimary">Legal</span><h1 className="font-editorial mt-4 text-5xl">Privacy Policy</h1><p className="mt-7 leading-8 text-plumMuted">This frontend is a product demonstration. Account details entered here stay in your browser and are not sent to a Glamsync server. When a production backend is connected, replace this page with the business’s reviewed privacy policy before collecting real customer information.</p></section></>; }

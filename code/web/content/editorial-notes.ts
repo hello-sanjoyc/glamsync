@@ -1,0 +1,42 @@
+/** Practical, product-neutral checks that deepen each page without implying an unverified live capability. */
+export const FEATURE_NOTES: Record<string, string[]> = {
+  "online-booking": [
+    "Before publishing an appointment link, walk through it as a first-time client. Can you tell whether a slot is a confirmed booking or only a request? Is the venue, travel area or online consultation option clear? If several services can follow one another, check whether preparation and cleaning time is visible in the calendar. A link is only useful when it sets the same expectations that you would explain in a direct conversation.",
+    "Keep a short exception process for bridal parties, early starts and destination work. Those bookings may need a quote before a time can be reserved. Tell clients when they should expect a reply and where they can correct an error. Review the appointment list at the start and end of each working day, especially after a cancellation. This routine lets the artist catch incomplete requests before they turn into calendar conflicts."
+  ],
+  "client-crm": [
+    "Decide what belongs in a client profile before transferring notes from other tools. Contact details, service history and stated preferences have a clear business purpose; casual impressions or unnecessary personal details usually do not. Where an allergy or sensitivity is relevant, record the client's own description and follow professional safety practice rather than treating a software note as a diagnosis. Tell clients how their information will be used and corrected.",
+    "Create a simple habit for updating records. After an appointment, check the service performed, products used and anything the client explicitly asked to remember. When a client changes a preference, replace or date the older note so it cannot be mistaken for current advice. If you work with assistants, test which records each person can view in the live account and agree on who is responsible for updates and deletion requests."
+  ],
+  "invoicing-payments": [
+    "Test the invoice journey with a fictional appointment before you rely on it for a client. Check the service name, date, total, due date and any deposit already received. If a travel charge or extra artist is involved, show it separately so the final amount is easy to understand. Compare the generated document with your own legal and tax requirements; those requirements depend on your business registration and the transaction.",
+    "Use a consistent reconciliation routine. A booking marked paid in a demo screen does not prove money arrived in a bank account. Match each real receipt to the payment provider or bank statement, then update the invoice record. Record refunds and changed bookings explicitly instead of editing away their history. Before publishing a payment link, ask the live provider about fees, settlement delays, failed payments and the support route for a disputed charge."
+  ],
+  "automatic-reminders": [
+    "A reminder should answer the client's practical questions at a glance: which appointment, where to go, when to arrive and how to request a change. For a home or venue visit, confirm which address should be shown and whether travel instructions are needed. Avoid sending a long list of marketing messages under the cover of an appointment notice. Check that the language matches the client's actual booking state.",
+    "Run a test sequence with a sample appointment that you move and then cancel. Inspect the message content, delivery timing and reply path at each stage. If the live service cannot guarantee delivery, keep a manual check for high-value or time-sensitive work. Some clients may prefer email to SMS or may not consent to marketing. Separate operational reminders from promotional outreach and confirm the production system's consent settings before using either channel."
+  ],
+  portfolio: [
+    "Organise images around questions a prospective client is likely to ask. Show representative work for each service you want to book, and describe the setting or finish in plain language. A small bridal gallery with useful captions can communicate more than a large feed with no context. Make sure images remain sharp on a phone while keeping file sizes reasonable. Test the enquiry path after every portfolio update.",
+    "Permission matters as much as presentation. Agree with the client on whether an image may appear publicly and whether their name or social handle may be attached. Keep that permission somewhere you can find it later, and provide a way to request removal. Avoid suggesting that a photo is a guaranteed result for another person. Lighting, skin, styling and the scope of the service all affect the finished look."
+  ],
+  "inventory-kit": [
+    "Start with a weekly kit check linked to confirmed appointments. Identify any shade or product specifically requested for the coming week, then check availability and condition before packing. If the record contains batch and expiry information, compare it with the physical item; a digital list cannot notice a damaged package or a changed texture. A short checklist used consistently is more useful than an elaborate catalogue that is rarely reviewed.",
+    "Consider how stock is consumed in your own workflow. Some products are replaced after a single job; others are shared across many services. Decide whether you need a count, an opening date or simply a reminder to inspect the item. When assistants use the same kit, agree on who records replacements and who checks hygiene. Confirm in the live product whether low-stock alerts, batch records and expiry fields actually operate as your process requires."
+  ]
+};
+
+export const AUDIENCE_NOTES: Record<string, string[]> = {
+  "bridal-makeup-artists": [
+    "A useful bridal workflow begins before a date is entered in a calendar. Write down the decision points: whether the event is in your travel area, how many people need services, who approves the final look and when the schedule becomes firm. Keep the trial and the wedding appointment linked in your own records so a change in one does not get lost. A clear handover is especially valuable when another artist or assistant joins the booking.",
+    "Walk through a sample event from enquiry to final balance. Check that a client can understand what is included in the quote, what happens if the venue changes and which amount reserves the date. If you collect a deposit, explain the cancellation rule before payment. Keep a copy of the agreed terms outside informal chat history. The live product should support your written process; it should not be the only place where either party can find a commitment."
+  ],
+  "freelance-makeup-artists": [
+    "Build the calendar around the whole job, not only time spent applying makeup. Add travel, setup, cleaning and a realistic buffer before accepting the next client. A mobile booking page should make service location clear enough for a client to choose correctly. If you use different prices for studio and on-site work, explain the distinction before confirmation. This keeps a busy day achievable and reduces last-minute negotiation.",
+    "Review your records at the end of a working week. Which appointments are confirmed, which invoices remain open and which client notes need updating? A small recurring review prevents administrative work from accumulating between events. Test the live product on the phone you actually use at work, including poor connectivity. Decide what information you must be able to reach if a venue has no signal or a device is unavailable."
+  ],
+  "makeup-studios": [
+    "A studio should map its shared resources as well as its artists. An appointment may need a chair, a room, a specific kit or a particular team member. Check whether the live calendar can represent those constraints before placing every booking in it. If it cannot, keep an explicit allocation process alongside the software. Agree on who confirms a request and how changes are communicated to the client and the staff member.",
+    "Set a short standard for client notes that every artist can follow. Record facts relevant to the service, date important updates and avoid subjective comments that would not help the next appointment. Test account roles with sample data to see whether staff can access only what they need. For invoices, decide which person can issue, amend and reconcile a payment. Clear responsibility matters more as the number of artists grows."
+  ]
+};

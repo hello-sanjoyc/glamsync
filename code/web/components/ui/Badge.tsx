@@ -1,0 +1,2 @@
+import type { ReactNode } from "react";
+export function Badge({ children, tone = "rose" }: { children: ReactNode; tone?: "rose" | "green" | "amber" | "gray" | "red" }) { const styles = { rose: "bg-[#f8e5ed] text-[#a13c68]", green: "bg-[#e4f5e9] text-[#287349]", amber: "bg-[#fff2d9] text-[#9c6a1e]", gray: "bg-[#f2f0f1] text-plumMuted", red: "bg-[#fce7e7] text-[#a44545]" }; return <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${styles[tone]}`}>{children}</span>; }

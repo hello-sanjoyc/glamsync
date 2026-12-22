@@ -1,0 +1,2 @@
+"use client";
+export function Tabs({ items, active, onChange }: { items: string[]; active: string; onChange: (value: string) => void }) { return <div role="tablist" className="flex flex-wrap gap-2">{items.map(item => <button role="tab" aria-selected={active === item} key={item} onClick={() => onChange(item)} className={`rounded-full px-4 py-2 text-sm font-medium transition ${active === item ? "bg-rosePrimary text-white" : "bg-white text-plumMuted hover:bg-blush"}`}>{item}</button>)}</div>; }

@@ -1,0 +1,5 @@
+import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumbNode, graph } from "@/lib/schema";
+export const metadata = pageMetadata("/terms", "GlamSync Terms Information", "Read the terms notice for the GlamSync frontend demonstration. Production subscriptions, booking services and legal terms require owner review.", false);
+export default function TermsPage() { return <><JsonLd data={graph(breadcrumbNode([{ name: "Home", path: "/" }, { name: "Terms", path: "/terms" }]))}/><section className="container-page max-w-3xl py-20"><span className="text-xs font-bold uppercase tracking-[.2em] text-rosePrimary">Legal</span><h1 className="font-editorial mt-4 text-5xl">Terms of Use</h1><p className="mt-7 leading-8 text-plumMuted">This application is a frontend demonstration with sample business data and local interactions. It does not process payments, create real bookings, or provide a live subscription. Publish reviewed service terms here before launching a production service.</p></section></>; }

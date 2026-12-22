@@ -1,0 +1,4 @@
+import Link from "next/link";
+import { BrandLogo } from "@/components/ui/BrandLogo";
+export const metadata = { title: "Page not found", robots: { index: false, follow: false } };
+export default function NotFound() { return <main id="main-content" className="mesh-bg flex min-h-screen flex-col items-center justify-center px-5 text-center"><Link href="/"><BrandLogo className="w-[190px]"/></Link><p className="mt-9 text-xs font-bold uppercase tracking-[.2em] text-rosePrimary">404 · Page not found</p><h1 className="font-editorial mt-4 text-4xl md:text-5xl">This page has moved on.</h1><p className="mt-4 max-w-md text-plumMuted">The link may be outdated, or the page may no longer be available. Return to the studio overview to continue.</p><Link href="/" className="rose-gradient mt-8 rounded-full px-6 py-3 text-sm font-semibold text-white">Go to homepage</Link></main>; }

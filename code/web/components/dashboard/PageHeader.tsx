@@ -1,0 +1,2 @@
+import type { ReactNode } from "react";
+export function PageHeader({ eyebrow, title, description, action }: { eyebrow?: string; title: string; description?: string; action?: ReactNode }) { return <div className="mb-7 flex flex-wrap items-end justify-between gap-4"><div>{eyebrow && <span className="text-xs font-bold uppercase tracking-[.16em] text-rosePrimary">{eyebrow}</span>}<h2 className="font-editorial mt-1 text-3xl font-semibold md:text-4xl">{title}</h2>{description && <p className="mt-2 text-sm text-plumMuted">{description}</p>}</div>{action}</div>; }

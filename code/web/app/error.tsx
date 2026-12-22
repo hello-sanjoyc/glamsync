@@ -1,0 +1,3 @@
+"use client";
+import { useEffect } from "react";
+export default function Error({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) { useEffect(() => { console.error(error); }, [error]); return <main id="main-content" className="mesh-bg flex min-h-screen flex-col items-center justify-center px-5 text-center"><p className="text-xs font-bold uppercase tracking-[.2em] text-rosePrimary">Something went wrong</p><h1 className="font-editorial mt-4 text-4xl">Please try again.</h1><p className="mt-4 max-w-md text-plumMuted">We couldn’t load this page right now.</p><button onClick={reset} className="rose-gradient mt-8 rounded-full px-6 py-3 text-sm font-semibold text-white">Try again</button></main>; }

@@ -1,0 +1,1 @@
+ALTER TABLE "appointment_staff_assignments" ADD COLUMN "cancelled_at" timestamp with time zone;

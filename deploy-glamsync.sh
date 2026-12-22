@@ -1,127 +1,105 @@
-#!/bin/bash
+#!/usr/bin/env bash
 set -euo pipefail
 
 REPO_URL="https://github.com/hello-sanjoyc/glamsync.git"
-WEB_ROOT="/var/www"
-APP_ROOT="$WEB_ROOT/glamsync.app"
-BACKEND_DIR="$APP_ROOT/backend"
-FRONTEND_DIR="$APP_ROOT/frontend"
-#LOG_DIR="$APP_ROOT/logs"
-ECOSYSTEM_FILE="$WEB_ROOT/ecosystem.config.js"
+APP_ROOT="/var/www/glamsync.app"
+API_DIR="$APP_ROOT/code/api"
+WEB_DIR="$APP_ROOT/code/web"
+API_PORT="${API_PORT:-3005}"
+WEB_PORT="${WEB_PORT:-3003}"
+API_HEALTH_URL="${API_HEALTH_URL:-http://127.0.0.1:${API_PORT}/health/ready}"
+FRONTEND_HEALTH_URL="${FRONTEND_HEALTH_URL:-http://127.0.0.1:${WEB_PORT}/}"
 
-echo "========================"
-echo "DEPLOYMENT PROCESS START"
-echo "========================"
+die() {
+  echo "ERROR: $*" >&2
+  exit 1
+}
 
-# ── 1. Clone or update source code ──────────────────────────────────────────
-echo ""
-echo "Updating source code"
+for command in git node pnpm pm2 curl; do
+  command -v "$command" >/dev/null 2>&1 || die "$command is required"
+done
+
+echo "Deploying GlamSync"
 
 if [ -d "$APP_ROOT/.git" ]; then
-  echo "  → Existing repo found — pulling latest from origin/main"
+  [ -f "$API_DIR/.env" ] || die "Configure $API_DIR/.env using .env.example before updating the checkout (the old backend/.env uses incompatible settings)"
   cd "$APP_ROOT"
-  git fetch origin
+  git fetch origin main
   git reset --hard origin/main
-
+elif [ -e "$APP_ROOT" ]; then
+  die "$APP_ROOT exists but is not a Git checkout; move it aside before deploying"
 else
-  echo "  → No repo found — cloning from $REPO_URL"
   mkdir -p "$(dirname "$APP_ROOT")"
-
-  # Stash any existing contents (logs, configs) before wiping
-  TEMP_BACKUP="/tmp/glamsync_backup_$(date +%s)"
-  if [ -d "$APP_ROOT" ]; then
-    echo "  → Backing up existing directory to $TEMP_BACKUP"
-    cp -a "$APP_ROOT" "$TEMP_BACKUP"
-    rm -rf "$APP_ROOT"
-  fi
-
   git clone "$REPO_URL" "$APP_ROOT"
-  cd "$APP_ROOT"
+fi
 
-  # Restore logs and any local configs that were pre-existing
-  if [ -d "$TEMP_BACKUP/logs" ]; then
-    echo "  → Restoring logs from backup"
-    cp -a "$TEMP_BACKUP/logs/." "$APP_ROOT/logs/"
+for file in \
+  "$API_DIR/package.json" "$API_DIR/pnpm-lock.yaml" \
+  "$API_DIR/ecosystem.config.cjs" "$WEB_DIR/package.json" \
+  "$WEB_DIR/pnpm-lock.yaml"; do
+  [ -f "$file" ] || die "Required file missing: $file"
+done
+[ -f "$API_DIR/.env" ] || die "Configure $API_DIR/.env using .env.example before deploying (the old backend/.env uses incompatible settings)"
+
+echo "Installing and building API"
+cd "$API_DIR"
+pnpm install --frozen-lockfile --prod=false
+NODE_ENV=production pnpm build
+
+echo "Installing and building web"
+cd "$WEB_DIR"
+pnpm install --frozen-lockfile --prod=false
+NODE_ENV=production pnpm build
+
+echo "Applying database migrations"
+cd "$API_DIR"
+NODE_ENV=production pnpm db:migrate
+
+# Recreate the old API process so its obsolete backend/index.js path is removed.
+# Only GlamSync processes are touched; the server's other PM2 apps are left alone.
+for app in GlamSync GlamSync-API GlamSync-Worker GlamSync-Scheduler; do
+  if pm2 describe "$app" >/dev/null 2>&1; then
+    pm2 delete "$app"
   fi
-fi
+done
 
-# ── 2. Validate expected structure ──────────────────────────────────────────
-echo ""
-echo "Validating project structure"
-[ -d "$BACKEND_DIR" ]  || { echo "ERROR: backend dir not found: $BACKEND_DIR";   exit 1; }
-[ -d "$FRONTEND_DIR" ] || { echo "ERROR: frontend dir not found: $FRONTEND_DIR"; exit 1; }
-[ -f "$ECOSYSTEM_FILE" ] || { echo "ERROR: ecosystem.config.js not found: $ECOSYSTEM_FILE"; exit 1; }
+echo "Starting API, worker, and scheduler"
+HOST=127.0.0.1 PORT="$API_PORT" pm2 start "$API_DIR/ecosystem.config.cjs"
 
-# ── 3. Ensure log directories exist (survive git reset) ──────────────────────
-#echo ""
-#echo "Ensuring log directories"
-#mkdir -p "$LOG_DIR/frontend"
-#mkdir -p "$LOG_DIR/backend"
-#chmod -R 755 "$LOG_DIR"
+echo "Starting web"
+pm2 start "$WEB_DIR/node_modules/next/dist/bin/next" \
+  --name GlamSync --cwd "$WEB_DIR" \
+  -- start -p "$WEB_PORT" -H 127.0.0.1
 
-# ── 4. Backend setup ─────────────────────────────────────────────────────────
-echo ""
-echo "Preparing backend"
-cd "$BACKEND_DIR"
+check_health() {
+  local name="$1" url="$2" attempt
+  for attempt in {1..10}; do
+    if curl --fail --silent --show-error --max-time 3 --output /dev/null "$url"; then
+      echo "$name is healthy: $url"
+      return 0
+    fi
+    sleep 2
+  done
+  die "$name health check failed: $url"
+}
 
-if [ -f package-lock.json ]; then
-  npm ci
-else
-  npm install
-fi
+check_health "API" "$API_HEALTH_URL"
+check_health "Web" "$FRONTEND_HEALTH_URL"
 
-if node -e "const p=require('./package.json'); process.exit(p.scripts && p.scripts.build ? 0 : 1)"; then
-  npm run build
-else
-  echo "Backend build script not found; skipping backend build"
-fi
-
-# npx sequelize db:migrate
-# npx prisma generate
-# npx prisma migrate deploy
-
-echo ""
-echo "Backend setup completed"
-
-# ── 5. Frontend setup ────────────────────────────────────────────────────────
-echo ""
-echo "Preparing frontend"
-cd "$FRONTEND_DIR"
-
-if [ -f package-lock.json ]; then
-  npm ci
-else
-  npm install
-fi
-
-rm -rf .next
-npm run build
-
-# ── 6. PM2 process management ────────────────────────────────────────────────
-echo ""
-echo "Reloading PM2 processes"
-
-pm2 describe GlamSync >/dev/null 2>&1 \
-  && pm2 reload "$ECOSYSTEM_FILE" --only GlamSync \
-  || pm2 start  "$ECOSYSTEM_FILE" --only GlamSync
-
-pm2 describe GlamSync-API >/dev/null 2>&1 \
-  && pm2 reload "$ECOSYSTEM_FILE" --only GlamSync-API \
-  || pm2 start  "$ECOSYSTEM_FILE" --only GlamSync-API
+pm2 jlist | node -e '
+  let output = "";
+  process.stdin.on("data", chunk => output += chunk);
+  process.stdin.on("end", () => {
+    const processes = JSON.parse(output);
+    for (const name of ["GlamSync", "GlamSync-API", "GlamSync-Worker", "GlamSync-Scheduler"]) {
+      if (!processes.some(process => process.name === name && process.pm2_env.status === "online")) {
+        console.error(`ERROR: ${name} is not online`);
+        process.exitCode = 1;
+      }
+    }
+  });
+'
 
 pm2 save
-
-# ── 7. Health checks ─────────────────────────────────────────────────────────
-echo ""
-echo "Running backend health check"
-curl -sf "$API_HEALTH_URL" || { echo "ERROR: Backend health check failed"; exit 1; }
-
-echo ""
-echo "Running frontend health check"
-curl -sf "$FRONTEND_HEALTH_URL" || { echo "ERROR: Frontend health check failed"; exit 1; }
-
-echo ""
-echo "========================"
-echo "DEPLOYMENT PROCESS END"
-echo "========================"
 pm2 status
+echo "GlamSync deployment completed"

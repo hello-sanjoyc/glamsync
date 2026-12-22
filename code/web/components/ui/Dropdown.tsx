@@ -1,0 +1,3 @@
+"use client";
+import { useState, type ReactNode } from "react";
+export function Dropdown({ trigger, children, label }: { trigger: ReactNode; children: ReactNode; label: string }) { const [open, setOpen] = useState(false); return <div className="relative" onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false); }}><button aria-label={label} aria-expanded={open} onClick={() => setOpen(value => !value)}>{trigger}</button>{open && <div className="absolute right-0 z-30 mt-2 min-w-48 rounded-xl border border-[#eee4e6] bg-white p-2 shadow-xl" onClick={() => setOpen(false)}>{children}</div>}</div>; }

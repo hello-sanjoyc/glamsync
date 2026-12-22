@@ -1,73 +1,43 @@
-############################
-# OS
-############################
+# OS and editor files
 .DS_Store
 Thumbs.db
 *.swp
 *.swo
 *~
+.vscode/
+.idea/
+nbproject/
 
-############################
-# Node (applies to both backend + frontend)
-############################
+# Dependencies and generated output (API and web)
 node_modules/
+.pnpm-store/
+dist/
+build/
+.next/
+out/
+.turbo/
+.vercel/
+coverage/
+*.tsbuildinfo
+
+# Local configuration; keep example files in Git
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Logs and temporary files
+logs/
+*.log
+*.pid
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 .node_history
-
-############################
-# Environment variables
-############################
-.env
-
-############################
-# Backend (Fastify / Node)
-############################
-backend/dist/
-backend/build/
-backend/logs/
-backend/.cache/
-backend/.tmp/
-backend/coverage/
-backend/.venv/
-
-############################
-# Frontend (Next.js)
-############################
-frontend/.next/
-frontend/out/
-frontend/build/
-frontend/.turbo/
-frontend/coverage/
-
-############################
-# TypeScript
-############################
-*.tsbuildinfo
-
-############################
-# Logs
-############################
-logs/
-*.log
-*.pid
-
-############################
-# IDE
-############################
-.vscode/
-.idea/
-nbproject/
-
-############################
-# Misc
-############################
+.cache/
+.tmp/
 .eslintcache
-docs/
 
-############################
-# Deployment    
-############################
+# Local deployment artifacts
 deploy/

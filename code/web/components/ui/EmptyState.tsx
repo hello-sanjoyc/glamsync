@@ -1,0 +1,2 @@
+import { Inbox } from "lucide-react";
+export function EmptyState({ title = "Nothing here yet", description = "Try adjusting your search or filters." }: { title?: string; description?: string }) { return <div className="flex flex-col items-center justify-center py-14 text-center"><span className="mb-3 rounded-2xl bg-blush p-4 text-rosePrimary"><Inbox size={24}/></span><h3 className="font-semibold">{title}</h3><p className="mt-1 text-sm text-plumMuted">{description}</p></div>; }

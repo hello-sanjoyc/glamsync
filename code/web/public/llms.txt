@@ -1,0 +1,19 @@
+# GlamSync
+
+GlamSync is booking and studio software for independent makeup artists in India. It brings appointment scheduling, client records, invoicing and a portfolio into one workspace. Published plans start at ₹299 per month. A 30-day free trial is advertised.
+
+## Main pages
+
+- [Home](https://glamsync.app/): Product overview and how the studio workspace works.
+- [Features](https://glamsync.app/features): Booking, client records, invoicing, reminders and portfolio overview.
+- [Pricing](https://glamsync.app/pricing): Published INR plan prices, limits and feature comparison.
+- [FAQ](https://glamsync.app/faq): Answers to common product and billing questions.
+- [Guides](https://glamsync.app/guides): Practical articles for independent makeup artists.
+- [About](https://glamsync.app/about): What GlamSync is and who it serves.
+- [Security](https://glamsync.app/security): Verified scope and open questions about data handling.
+
+## Contact
+
+- Email: hello@glamsync.app
+
+Plan terms and capabilities should be confirmed on the live site before purchase. This repository contains a frontend demonstration and sample data.

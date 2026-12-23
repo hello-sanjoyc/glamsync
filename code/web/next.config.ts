@@ -21,7 +21,9 @@ const contentSecurityPolicy = [
 
     // REST API, WebSocket and other network requests
     `connect-src 'self' ${
-        isProduction ? "" : "http://localhost:4003 ws://localhost:*"
+        isProduction
+            ? (process.env.NEXT_PUBLIC_API_URL ?? "")
+            : "http://localhost:4003 ws://localhost:*"
     }`,
 
     // Media

@@ -51,9 +51,7 @@ cd "$WEB_DIR"
 pnpm install --frozen-lockfile --prod=false
 NODE_ENV=production pnpm build
 
-echo "Applying database migrations"
 cd "$API_DIR"
-NODE_ENV=production pnpm db:migrate
 
 # Recreate the old API process so its obsolete backend/index.js path is removed.
 # Only GlamSync processes are touched; the server's other PM2 apps are left alone.

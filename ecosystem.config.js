@@ -4,7 +4,7 @@ module.exports = {
             name: "GlamSync",
             script: "node_modules/next/dist/bin/next",
             args: "start -p 3003 -H 127.0.0.1",
-            cwd: "/var/www/glamsync.app/frontend",
+            cwd: "/var/www/glamsync.app/code/web",
 
             instances: 1,
             exec_mode: "fork",
@@ -13,9 +13,9 @@ module.exports = {
                 NODE_ENV: "production",
             },
 
-            error_file: "/var/www/glamsync.app/logs/frontend/app-error.log",
-            out_file: "/var/www/glamsync.app/logs/frontend/app-out.log",
-            log_file: "/var/www/glamsync.app/logs/frontend/app-combined.log",
+            error_file: "/var/www/glamsync.app/logs/code/web/app-error.log",
+            out_file: "/var/www/glamsync.app/logs/code/web/app-out.log",
+            log_file: "/var/www/glamsync.app/logs/code/web/app-combined.log",
             merge_logs: true,
             time: true,
 
@@ -33,7 +33,7 @@ module.exports = {
         {
             name: "GlamSync-API",
             script: "index.js",
-            cwd: "/var/www/glamsync.app/backend",
+            cwd: "/var/www/glamsync.app/code/api",
 
             instances: 1,
             exec_mode: "fork",
@@ -44,9 +44,9 @@ module.exports = {
                 PORT: 3005,
             },
 
-            error_file: "/var/www/glamsync.app/logs/backend/api-error.log",
-            out_file: "/var/www/glamsync.app/logs/backend/api-out.log",
-            log_file: "/var/www/glamsync.app/logs/backend/api-combined.log",
+            error_file: "/var/www/glamsync.app/logs/code/api/api-error.log",
+            out_file: "/var/www/glamsync.app/logs/code/api/api-out.log",
+            log_file: "/var/www/glamsync.app/logs/code/api/api-combined.log",
             merge_logs: true,
             time: true,
 
